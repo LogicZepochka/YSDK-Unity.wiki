@@ -1,7 +1,7 @@
 # Инициализация #
 
-Дли инициализации YSDK-Unity вызовите в скрипте `YandexSDK.Init();`
-
+### YandexSDK.Iniе
+Инициализирует YandexSDK.
 После завершения инициализации будет вызвано событие `OnYSDKInit` и `OnPlayerUpdated`
 
 Пример:
