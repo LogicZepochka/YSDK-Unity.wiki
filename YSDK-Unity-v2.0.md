@@ -82,26 +82,30 @@ _Событие_: `YandexSDK.Ads.OnRewardedAdvertShown`
 # Лидерборды
 
 Взаимодействие с лидербордами на платформе Яндекс.Игры происходит через объект **YandexLeaderboards**.
-Он создается при инициализации _YandexSDK.Init()_, и обратиться к нему можно через поле _YandexSDK.Leaderboards_
+Он создается при инициализации `YandexSDK.Init()`, и обратиться к нему можно через поле `YandexSDK.Leaderboards`
 Если YandexSDK не инициализирован - будет вызвано исключение.
 
 ### Получить информацию о таблице лидеров
 
-**_YandexSDK.Leaderboards.RequestLeaderboards(string leaderboardkey, UnityAction<YandexLeaderboard> OnDataRecieved)_**
+`YandexSDK.Leaderboards.RequestLeaderboards(string leaderboardkey, UnityAction<YandexLeaderboard> OnDataRecieved)`
 Запрашивает данные о таблице лидеров (локализованные названия, убывание или возрастание, числовой или временное значения)
 
 Требует в качестве _leaderboardkey_ - название таблицы, указанное в консоли Яндекс.Игр. В OnDataRecieved - обработчик полученной информации от Яндекса.
 
 ### Установить значение в таблице лидеров для игрока
 
-**_YandexSDK.Leaderboards.SetLeaderboardScore(string leaderboardkey,int value)_**
+`YandexSDK.Leaderboards.SetLeaderboardScore(string leaderboardkey,int value)`
 Устанавливает значение _value_ в таблицу лидеров с ключом _leaderboardkey_
 **Требует авторизации пользователя в Яндекс.Игры**. Если пользователь не авторизирован - будет вызвано исключение.
 
 ### Получить позицию игрока в таблице лидеров
 
-**_YandexSDK.Leaderboards.GetPlayerLeaderboardRating(string leaderboardKey, UnityAction<int, int, LeaderboardError> OnDataRecived)_**
+`YandexSDK.Leaderboards.GetPlayerLeaderboardRating(string leaderboardKey, UnityAction<int, int, LeaderboardError> OnDataRecived)`
+
+Позволяет получить текущую позицию игрока в рейтинге и значение его очков.
 
 ### Получить таблицу игроков из таблицы лидеров
 
-**_YandexSDK.Leaderboards.GetLeaderboardRating(string leaderboardKey, UnityAction<LeaderboardRating> OnDataRecived, bool includeUser = false, int quantityAround = 5, int quantityTop = 5)_**
+`YandexSDK.Leaderboards.GetLeaderboardRating(string leaderboardKey, UnityAction<LeaderboardRating> OnDataRecived, bool includeUser = false, int quantityAround = 5, int quantityTop = 5)`
+
+По завершении действий в обработчик `OnDataRecieved` будет возвращен объект `LeaderboardRating` содержащий в себе все необходимые данные.
